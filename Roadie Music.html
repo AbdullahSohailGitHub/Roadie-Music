@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashif Murtaza — Fractional Android Tech Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #080F1C;
+    --bg2:       #0D1829;
+    --bg3:       #111E33;
+    --border:    rgba(255,255,255,0.07);
+    --border2:   rgba(255,255,255,0.12);
+    --teal:      #0FCEAA;
+    --teal-dim:  rgba(15,206,170,0.12);
+    --teal-faint:rgba(15,206,170,0.06);
+    --amber:     #F5A623;
+    --amber-dim: rgba(245,166,35,0.1);
+    --text:      #EBF0F8;
+    --text2:     rgba(235,240,248,0.55);
+    --text3:     rgba(235,240,248,0.3);
+    --radius:    12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+    background: rgba(8,15,28,0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; font-weight: 700; color: #080F1C;
+    flex-shrink: 0;
+  }
+  .nav-info-name { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); }
+  .nav-info-role { font-size: 11px; color: var(--text3); margin-top: 1px; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { font-size: 13px; color: var(--text2); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: #080F1C;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; font-weight: 700;
+    padding: 9px 20px; border-radius: var(--radius-sm);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.35;
+    mask-image: radial-gradient(ellipse 80% 60% at 70% 50%, black 0%, transparent 70%);
+  }
+  .hero-glow {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(15,206,170,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 60px; }
+  .hero-left { flex: 1; max-width: 580px; }
+  .hero-right { flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-dim); border: 1px solid rgba(15,206,170,0.22);
+    border-radius: 20px; padding: 6px 14px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 24px;
+  }
+  .badge-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--teal);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 700; line-height: 1.1;
+    color: var(--text); margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 span { color: var(--teal); }
+  .hero-sub {
+    font-size: 17px; line-height: 1.7;
+    color: var(--text2); margin-bottom: 36px; max-width: 500px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 48px; }
+  .btn-primary {
+    background: var(--teal); color: #080F1C;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; font-weight: 700;
+    padding: 14px 28px; border-radius: var(--radius-sm);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-ghost {
+    background: transparent; color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; font-weight: 500;
+    padding: 14px 28px; border-radius: var(--radius-sm);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border2); transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); }
+
+  .hero-trust { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text3); }
+  .trust-icon { color: var(--teal); font-size: 15px; }
+  .trust-divider { width: 1px; height: 16px; background: var(--border); }
+
+  .stat-cards { display: flex; flex-direction: column; gap: 10px; }
+  .stat-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 24px; min-width: 180px;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: rgba(15,206,170,0.25); }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px; font-weight: 700; color: var(--teal); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--text3); line-height: 1.4; }
+
+  /* ── WAVEFORM ── */
+  .wave-section {
+    padding: 0 40px;
+    display: flex; justify-content: center; align-items: center;
+    gap: 4px; height: 64px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .wbar {
+    width: 4px; border-radius: 2px; background: var(--teal); opacity: 0.4;
+    animation: wv 2s ease-in-out infinite;
+  }
+  @keyframes wv { 0%,100%{transform:scaleY(0.2);} 50%{transform:scaleY(1);} }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 96px 40px; border-bottom: 1px solid var(--border); }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.13em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before { content:''; width:24px; height:1.5px; background:var(--teal); }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(26px, 3vw, 36px); font-weight: 700;
+    color: var(--text); margin-bottom: 16px; letter-spacing: -0.01em;
+  }
+  .section-sub { font-size: 16px; color: var(--text2); max-width: 520px; line-height: 1.7; margin-bottom: 48px; }
+
+  /* ── WHAT I OFFER ── */
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .offer-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .offer-card:hover { border-color: rgba(15,206,170,0.3); transform: translateY(-2px); }
+  .offer-icon-wrap {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--teal-dim); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .offer-icon-wrap svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .offer-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .offer-desc { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+  /* ── APPS ── */
+  .apps-intro { display: flex; align-items: center; gap: 10px; background: var(--amber-dim); border: 1px solid rgba(245,166,35,0.2); border-radius: var(--radius-sm); padding: 12px 18px; margin-bottom: 32px; font-size: 13px; color: var(--amber); max-width: fit-content; }
+  .apps-intro svg { width: 16px; height: 16px; stroke: var(--amber); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .app-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px 26px;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .app-card:hover { border-color: rgba(15,206,170,0.25); transform: translateY(-2px); }
+  .app-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--teal);
+    background: var(--teal-dim); border-radius: 4px;
+    padding: 3px 9px; width: fit-content;
+  }
+  .app-name { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: var(--text); }
+  .app-role { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .app-win {
+    display: flex; align-items: flex-start; gap: 7px;
+    font-size: 13px; color: var(--teal); font-weight: 500;
+    border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px;
+  }
+  .app-win svg { width: 14px; height: 14px; stroke: var(--teal); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 2px; }
+
+  /* ── PROCESS ── */
+  .process-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .process-steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .process-steps::before {
+    content: ''; position: absolute;
+    left: 20px; top: 24px; bottom: 24px; width: 1px;
+    background: linear-gradient(to bottom, var(--teal) 0%, rgba(15,206,170,0.1) 100%);
+  }
+  .step { display: flex; gap: 20px; padding-bottom: 36px; position: relative; }
+  .step:last-child { padding-bottom: 0; }
+  .step-dot {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--bg); border: 1.5px solid rgba(15,206,170,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; position: relative; z-index: 1;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .step-dot svg { width: 16px; height: 16px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .step:hover .step-dot { background: var(--teal-dim); border-color: var(--teal); }
+  .step-content {}
+  .step-phase { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+  .step-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .step-desc { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+  .proof-block {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: var(--radius); padding: 28px 28px 28px 30px;
+  }
+  .proof-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+  .proof-quote {
+    font-size: 15px; line-height: 1.75; color: var(--text2);
+    font-style: italic; margin-bottom: 20px;
+  }
+  .proof-quote strong { color: var(--text); font-style: normal; font-weight: 500; }
+  .proof-source { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text3); }
+  .proof-app-tag {
+    background: var(--teal-dim); color: var(--teal);
+    font-size: 11px; font-weight: 600; padding: 3px 8px;
+    border-radius: 4px; letter-spacing: 0.06em;
+  }
+
+  /* ── FOCUS AREAS ── */
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .focus-item {
+    background: var(--bg2); padding: 28px 24px;
+    display: flex; flex-direction: column; gap: 8px;
+    transition: background 0.2s;
+  }
+  .focus-item:hover { background: var(--bg3); }
+  .focus-item svg { width: 20px; height: 20px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+  .focus-title { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); }
+  .focus-desc { font-size: 13px; color: var(--text2); line-height: 1.55; }
+
+  /* ── TECH STACK ── */
+  .tech-section { background: var(--bg2); }
+  .stack-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stack-pill {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 16px;
+    font-size: 13px; font-weight: 500; color: var(--text2);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .stack-pill:hover { border-color: rgba(15,206,170,0.3); color: var(--teal); }
+  .stack-pill.highlight { border-color: rgba(15,206,170,0.2); color: var(--teal); background: var(--teal-faint); }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--bg2);
+    text-align: center;
+  }
+  .cta-inner { max-width: 640px; margin: 0 auto; }
+  .cta-icon-wrap {
+    width: 64px; height: 64px; border-radius: 16px;
+    background: var(--teal-dim); border: 1px solid rgba(15,206,170,0.22);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+  }
+  .cta-icon-wrap svg { width: 28px; height: 28px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .cta-h { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 3vw, 40px); font-weight: 700; color: var(--text); margin-bottom: 16px; letter-spacing: -0.01em; }
+  .cta-sub { font-size: 16px; color: var(--text2); line-height: 1.7; margin-bottom: 36px; }
+  .cta-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .cta-btn-main {
+    background: var(--teal); color: #080F1C;
+    font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700;
+    padding: 16px 40px; border-radius: var(--radius-sm);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+    transition: opacity 0.2s;
+  }
+  .cta-btn-main:hover { opacity: 0.88; }
+  .cta-url { font-size: 13px; color: var(--text3); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 28px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .foot-left { font-size: 13px; color: var(--text3); }
+  .foot-right { display: flex; gap: 8px; flex-wrap: wrap; }
+  .foot-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--text3);
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 4px; padding: 4px 9px;
+  }
+
+  /* ── SVG ICON HELPERS ── */
+  .ico { display: inline-block; vertical-align: middle; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-inner { flex-direction: column; }
+    .hero-right { flex-direction: row; }
+    .stat-cards { flex-direction: row; flex-wrap: wrap; }
+    section { padding: 64px 20px; }
+    .process-layout { grid-template-columns: 1fr; gap: 48px; }
+    footer { padding: 24px 20px; flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 540px) {
+    .hero-right { display: none; }
+    .offers-grid, .apps-grid { grid-template-columns: 1fr; }
+    .focus-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-avatar">KM</div>
+    <div>
+      <div class="nav-info-name">Kashif Murtaza</div>
+      <div class="nav-info-role">Fractional Android Tech Lead</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#offer">What I offer</a>
+    <a href="#apps">Apps</a>
+    <a href="#process">Process</a>
+    <a href="#stack">Stack</a>
+  </div>
+  <a class="nav-cta" href="https://www.upwork.com/freelancers/~0190fffd7807e3ad76" target="_blank" rel="noopener">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    Hire on Upwork
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available now · Roadie Music
+      </div>
+      <h1>The senior layer<br>your Android team<br><span>actually needs.</span></h1>
+      <p class="hero-sub">Roadie builds hardware musicians rely on every day. Your Android codebase should match that standard. I bring weekly PR reviews, architecture oversight, and mentorship — without replacing your developer.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://www.upwork.com/freelancers/~0190fffd7807e3ad76" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          Hire me on Upwork
+        </a>
+        <a class="btn-ghost" href="#apps">
+          See my work
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <svg class="trust-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          8+ years Android
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <svg class="trust-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          20+ live apps
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <svg class="trust-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          BLE &amp; hardware exp.
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Years of Android<br>development</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Live apps on<br>Play Store &amp; App Store</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years as senior<br>or tech lead</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVEFORM DIVIDER -->
+<div class="wave-section" aria-hidden="true">
+  <div class="wbar" style="height:16px;animation-delay:0s"></div>
+  <div class="wbar" style="height:28px;animation-delay:0.08s"></div>
+  <div class="wbar" style="height:40px;animation-delay:0.16s"></div>
+  <div class="wbar" style="height:52px;animation-delay:0.24s"></div>
+  <div class="wbar" style="height:36px;animation-delay:0.32s"></div>
+  <div class="wbar" style="height:48px;animation-delay:0.40s"></div>
+  <div class="wbar" style="height:20px;animation-delay:0.48s"></div>
+  <div class="wbar" style="height:56px;animation-delay:0.56s"></div>
+  <div class="wbar" style="height:32px;animation-delay:0.64s"></div>
+  <div class="wbar" style="height:44px;animation-delay:0.72s"></div>
+  <div class="wbar" style="height:24px;animation-delay:0.80s"></div>
+  <div class="wbar" style="height:48px;animation-delay:0.88s"></div>
+  <div class="wbar" style="height:36px;animation-delay:0.96s"></div>
+  <div class="wbar" style="height:52px;animation-delay:1.04s"></div>
+  <div class="wbar" style="height:20px;animation-delay:1.12s"></div>
+  <div class="wbar" style="height:44px;animation-delay:1.20s"></div>
+  <div class="wbar" style="height:28px;animation-delay:1.28s"></div>
+  <div class="wbar" style="height:40px;animation-delay:1.36s"></div>
+  <div class="wbar" style="height:16px;animation-delay:1.44s"></div>
+</div>
+
+<!-- WHAT I OFFER -->
+<section id="offer">
+  <div class="section-inner">
+    <div class="section-eyebrow">What I deliver</div>
+    <h2 class="section-title">Technical oversight that compounds over time</h2>
+    <p class="section-sub">This isn't a one-off engagement. Every review, every conversation, every architectural decision builds toward a stronger codebase and a more capable team.</p>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div class="offer-icon-wrap">
+          <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="offer-title">PR reviews</div>
+        <div class="offer-desc">Structured weekly reviews on every major pull request — with clear reasoning behind each comment, so your developer learns the pattern, not just fixes the line.</div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon-wrap">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </div>
+        <div class="offer-title">Architecture audit</div>
+        <div class="offer-desc">Week-one deep dive into your codebase. I deliver a written findings document with prioritized improvements across architecture, maintainability, testing, and security.</div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="offer-title">Developer mentorship</div>
+        <div class="offer-desc">I invest in your developer's judgment, not just the correctness of individual PRs. Short Loom walkthroughs, inline doc links, and async Q&amp;A when patterns need more than a comment.</div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="offer-title">Technical planning</div>
+        <div class="offer-desc">Monthly architecture sessions as new features get scoped — so decisions are made before they hit the codebase, not refactored out of it three sprints later.</div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="offer-title">Security &amp; best practices</div>
+        <div class="offer-desc">Improper data storage, hardcoded keys, unvalidated inputs — I catch these in review before they ship. Every recommendation comes with a concrete fix, not just a flag.</div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.48 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="offer-title">BLE &amp; hardware context</div>
+        <div class="offer-desc">Real production experience with Bluetooth device sync, real-time hardware state, and connected consumer products — directly relevant to Roadie's tuner and coaching app.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEW FOCUS -->
+<section style="background: var(--bg2);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Code review focus areas</div>
+    <h2 class="section-title">What I look for in every PR</h2>
+    <p class="section-sub">These aren't checklists — they're the patterns that separate maintainable codebases from ones that slow teams down.</p>
+    <div class="focus-grid">
+      <div class="focus-item">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <div class="focus-title">Architecture boundaries</div>
+        <div class="focus-desc">No business logic leaking into the UI layer. Responsibilities cleanly separated between Repository, ViewModel, and Use Cases.</div>
+      </div>
+      <div class="focus-item">
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <div class="focus-title">Kotlin idioms</div>
+        <div class="focus-desc">Coroutines scoped correctly (no GlobalScope), null safety handled idiomatically, no unnecessary state exposure or mutable state leaks.</div>
+      </div>
+      <div class="focus-item">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <div class="focus-title">Testability</div>
+        <div class="focus-desc">Code structured so it can be unit tested — even if tests aren't written yet. Dependency injection patterns that don't lock you into manual wiring.</div>
+      </div>
+      <div class="focus-item">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div class="focus-title">Security basics</div>
+        <div class="focus-desc">Hardcoded secrets, improper data storage, unvalidated inputs, insecure BLE communication patterns — caught before they ship.</div>
+      </div>
+      <div class="focus-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div class="focus-title">Memory &amp; lifecycle</div>
+        <div class="focus-desc">Context leaks, incorrect lifecycle management, background work that survives screen rotation — the subtle bugs that appear weeks after merge.</div>
+      </div>
+      <div class="focus-item">
+        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <div class="focus-title">Naming &amp; readability</div>
+        <div class="focus-desc">Future developers — including the author, six months later — should understand intent without reading comments. Clarity is not optional.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPS -->
+<section id="apps">
+  <div class="section-inner">
+    <div class="section-eyebrow">Shipped apps</div>
+    <h2 class="section-title">Production experience that maps to Roadie</h2>
+    <p class="section-sub">Every app below involved real architectural decisions under real constraints — not greenfield demos.</p>
+    <div class="apps-intro">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      Two BLE &amp; hardware-connected apps below — directly relevant to Roadie's product
+    </div>
+    <div class="apps-grid">
+      <div class="app-card">
+        <div class="app-tag">BLE &amp; Hardware</div>
+        <div class="app-name">GoShare – Scooter Sharing</div>
+        <div class="app-role">Android architecture lead. Real-time BLE unlocking, live map state, coroutine standardization across the full team. Shipped on Google Play.</div>
+        <div class="app-win">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Resolved widespread GlobalScope misuse causing memory leaks on screen rotation — standardized viewModelScope with internal documentation so the fix stuck.
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-tag">Logistics</div>
+        <div class="app-name">Veho Driver</div>
+        <div class="app-role">Core Android developer on a high-throughput last-mile delivery app. Background service reliability, complex delivery state management, real-time route updates.</div>
+        <div class="app-win">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Stable, performant background processing across intensive real-world delivery workflows.
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-tag">Consumer App</div>
+        <div class="app-name">Challe – Activity App</div>
+        <div class="app-role">Restructured the entire data layer using Repository + Use Case pattern. Device sync with live state management. Cross-platform (Android + iOS).</div>
+        <div class="app-win">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          ~40% reduction in bug turnaround after architecture refactor. Significantly easier onboarding for the next developer.
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-tag">On-demand</div>
+        <div class="app-name">Sand Caddie – Beach Rental</div>
+        <div class="app-role">End-to-end Android ownership — from architecture setup to Play Store deployment. MVVM structure, payment integration, real-time booking availability.</div>
+        <div class="app-win">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Full stack ownership: architecture, payment integration, and live Play Store launch.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="background: var(--bg2);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Engagement plan</div>
+    <h2 class="section-title">How I show up for Roadie, week to week</h2>
+    <p class="section-sub">A structured approach from day one — not a loose arrangement that depends on either side remembering to check in.</p>
+    <div class="process-layout">
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-dot">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div class="step-content">
+            <div class="step-phase">Week 1</div>
+            <div class="step-title">Codebase audit &amp; findings doc</div>
+            <div class="step-desc">Architecture review, Kotlin idiom audit, testing coverage, security basics. Delivered as a written document with clearly prioritized improvements your team can act on immediately.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-dot">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="step-content">
+            <div class="step-phase">Ongoing — weekly</div>
+            <div class="step-title">PR review cadence</div>
+            <div class="step-desc">Async inline comments on every major PR. Clear reasoning behind every suggestion. Short Loom or call when a concept needs more than a text comment to stick.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-dot">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="step-content">
+            <div class="step-phase">Ongoing — as needed</div>
+            <div class="step-title">Developer mentorship</div>
+            <div class="step-desc">Available for async Q&amp;A when your developer hits a decision point. The goal is to make them more independent over time, not create dependency on my availability.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-dot">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="step-content">
+            <div class="step-phase">Monthly</div>
+            <div class="step-title">Architecture &amp; planning sync</div>
+            <div class="step-desc">30-minute session as new features get scoped. Ensures architectural decisions are made before they hit the codebase — not refactored out of it weeks later.</div>
+          </div>
+        </div>
+      </div>
+      <div class="proof-block">
+        <div class="proof-label">Real example — similar product</div>
+        <p class="proof-quote">
+          On <strong>GoShare</strong>, I found that multiple developers had been launching coroutines from <strong>GlobalScope</strong> — a pattern that caused memory leaks every time a user rotated their screen. Rather than just fixing it in the PR, I introduced a <strong>viewModelScope standard</strong> across the codebase and wrote internal documentation explaining why — so the fix lasted beyond my comment thread.
+        </p>
+        <div class="proof-source">
+          <span>From</span>
+          <span class="proof-app-tag">GoShare — BLE scooter app, similar architecture to Roadie</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack" class="tech-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">Technical stack</div>
+    <h2 class="section-title">Languages, tools &amp; platforms</h2>
+    <p class="section-sub">Eight years of Android development means knowing not just how to use these — but when not to.</p>
+    <div class="stack-list">
+      <span class="stack-pill highlight">Kotlin</span>
+      <span class="stack-pill highlight">Android SDK</span>
+      <span class="stack-pill highlight">MVVM</span>
+      <span class="stack-pill highlight">Clean Architecture</span>
+      <span class="stack-pill highlight">Coroutines &amp; Flow</span>
+      <span class="stack-pill highlight">BLE / Bluetooth</span>
+      <span class="stack-pill">Jetpack Compose</span>
+      <span class="stack-pill">Room</span>
+      <span class="stack-pill">Hilt / Dagger</span>
+      <span class="stack-pill">Retrofit</span>
+      <span class="stack-pill">WorkManager</span>
+      <span class="stack-pill">LiveData</span>
+      <span class="stack-pill">Unit Testing</span>
+      <span class="stack-pill">Firebase</span>
+      <span class="stack-pill">Play Store</span>
+      <span class="stack-pill">Git / GitHub</span>
+      <span class="stack-pill">Flutter</span>
+      <span class="stack-pill">React Native</span>
+      <span class="stack-pill">Node.js</span>
+      <span class="stack-pill">REST APIs</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-inner">
+    <div class="cta-inner">
+      <div class="cta-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <h2 class="cta-h">Let's talk this week.</h2>
+      <p class="cta-sub">A 20-minute call is all it takes to know if this is the right fit for Roadie. No pressure — just a direct conversation about your codebase and what it needs.</p>
+      <div class="cta-btn-wrap">
+        <a class="cta-btn-main" href="https://www.upwork.com/freelancers/~0190fffd7807e3ad76" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          Hire Kashif on Upwork
+        </a>
+        <span class="cta-url">upwork.com/freelancers/~0190fffd7807e3ad76</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-left">Kashif Murtaza · Fractional Android Tech Lead · 2026</div>
+  <div class="foot-right">
+    <span class="foot-tag">Kotlin</span>
+    <span class="foot-tag">MVVM</span>
+    <span class="foot-tag">BLE</span>
+    <span class="foot-tag">Clean Arch</span>
+    <span class="foot-tag">8+ yrs</span>
+  </div>
+</footer>
+
+</body>
+</html>
